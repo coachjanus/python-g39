@@ -1,26 +1,25 @@
 from flask import Flask
-from flask_project import pages
+from dotenv import load_dotenv
+from flask_sqlalchemy import SQLAlchemy
+from flask_cors import CORS
 
-# app = Flask(__name__)
+
+from flask_project.config import Config
+from flask_project.extensions import db, migrate, jwt, cors
+
+from flask_project import pages
 
 def create_app():
     app = Flask(__name__, instance_relative_config=True)
+    app.config.from_object(Config)
+    db.init_app(app)
+    migrate.init_app(app, db)
+    jwt.init_app(app)
+    cors.init_app(app, resources={r"/*": {"origins": "*"}})
+    
     app.register_blueprint(pages.bp)
-    # @app.route('/')
-    # def index():
-    #     return "Hello Flask Factory"
 
-
-    # @app.route('/about')
-    # def about():
-    #     return "About Page"
-    
-    # @app.route('/contact')
-    # def contact():
-    #     return "Contact Us"
-    
     return app
 
 def main() -> None:
-    # print("Hello from flask-project!")
     create_app().run(debug=True)
