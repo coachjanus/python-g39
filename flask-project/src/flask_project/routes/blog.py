@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify, request
-from flask_project.extensions import db, spec
+from flask_project.extensions import db
 from flask_project.models import Post
-from flask_project.schemas import PostCreateSchema
+# from flask_project.schemas import PostCreateSchema
 
 blog_bp = Blueprint("blog", __name__, url_prefix="/api/posts")
 

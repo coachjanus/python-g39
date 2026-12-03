@@ -4,8 +4,8 @@ bp = Blueprint("pages", __name__)
 
 @bp.route('/')
 def index():
-    return render_template('pages/index.html')
-    # return "Hello Flask Factory"
+    return render_template('index.html')
+    
 
 @bp.route('/about')
 def about():
